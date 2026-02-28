@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MediQueue Analytics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+  <link rel="stylesheet" href="analytics.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <div class="sidebar">
+    <h2>MediQueue</h2>
+    <ul>
+      <li class="active">Dashboard</li>
+      <li>Patients</li>
+      <li>Appointments</li>
+    </ul>
+  </div>
+
+  <div class="main">
+
+    <h1>Analytics Overview</h1>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Total Patients</h3>
+        <p id="totalPatients">0</p>
+      </div>
+      <div class="card">
+        <h3>Appointments</h3>
+        <p id="totalAppointments">0</p>
+      </div>
+      <div class="card">
+        <h3>Peak Hour</h3>
+        <p id="peakHour">--</p>
+      </div>
+      <div class="card">
+        <h3>AI Prediction</h3>
+        <p id="prediction">--</p>
+      </div>
+    </div>
+
+    <div class="chart-box large">
+      <h3>Patient Flow</h3>
+      <canvas id="lineChart"></canvas>
+    </div>
+
+    <div class="bottom">
+
+      <div class="chart-box">
+        <h3>Department Distribution</h3>
+        <canvas id="pieChart"></canvas>
+      </div>
+
+      <div class="chart-box">
+        <h3>Doctor Load</h3>
+        <canvas id="barChart"></canvas>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script type="module" src="analytics.js"></script>
+</body>
+</html>

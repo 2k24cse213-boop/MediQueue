@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MediQueue - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            overflow:hidden;
+            background:black;
+        }
+
+        /* Animated zoom background */
+        body::before{
+            content:"";
+            position:absolute;
+            width:110%;
+            height:110%;
+            background:linear-gradient(rgba(0,120,170,0.5), rgba(0,120,170,0.5)),
+            url('https://images.unsplash.com/photo-1576091160550-2173dba999ef') no-repeat center center/cover;
+            animation:zoomBg 20s infinite alternate ease-in-out;
+            z-index:-2;
+        }
+
+        @keyframes zoomBg{
+            from{transform:scale(1);}
+            to{transform:scale(1.1);}
+        }
+
+        /* 3D container */
+        .box{
+            width:380px;
+            padding:50px 40px;
+            border-radius:25px;
+            background:rgba(255,255,255,0.15);
+            backdrop-filter:blur(15px);
+            box-shadow:0 25px 60px rgba(0,0,0,0.5);
+            text-align:center;
+            color:white;
+            transform-style:preserve-3d;
+            animation:floatCard 4s infinite ease-in-out;
+        }
+
+        @keyframes floatCard{
+            0%{transform:translateY(0px) rotateX(0deg);}
+            50%{transform:translateY(-15px) rotateX(5deg);}
+            100%{transform:translateY(0px) rotateX(0deg);}
+        }
+
+        h2{
+            margin-bottom:10px;
+            font-weight:600;
+            letter-spacing:1px;
+        }
+
+        .subtitle{
+            font-size:14px;
+            margin-bottom:30px;
+            color:#e6faff;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin:12px 0;
+            border-radius:12px;
+            border:none;
+            outline:none;
+            font-size:14px;
+            background:rgba(255,255,255,0.9);
+            transition:0.3s;
+        }
+
+        input:focus{
+            box-shadow:0 0 15px #00d4ff;
+        }
+
+        button{
+            margin-top:20px;
+            background:linear-gradient(135deg,#00c6ff,#0072ff);
+            color:white;
+            padding:13px;
+            width:100%;
+            border:none;
+            border-radius:30px;
+            cursor:pointer;
+            font-size:16px;
+            font-weight:500;
+            transition:0.3s ease;
+        }
+
+        button:hover{
+            transform:translateY(-3px);
+            box-shadow:0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .error{
+            color:#ffdede;
+            font-size:13px;
+            margin-top:8px;
+            min-height:18px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>MEDIQUEUE</h2>
+    <div class="subtitle">Advanced Care. Trusted Professionals.</div>
+
+    <input type="text" id="loginUsername" placeholder="Username" required>
+    <input type="password" id="loginPassword" placeholder="Password" required>
+
+    <p class="error" id="errorMsg"></p>
+
+    <button onclick="login()">Login</button>
+</div>
+
+<script>
+function login() {
+
+    let storedUsername = localStorage.getItem("username");
+    let storedPassword = localStorage.getItem("password");
+
+    let username = document.getElementById("loginUsername").value;
+    let password = document.getElementById("loginPassword").value;
+    let errorMsg = document.getElementById("errorMsg");
+
+    errorMsg.innerText = "";
+
+    if (username === storedUsername && password === storedPassword) {
+        alert("Login Successful!");
+        window.location.href = "dashboard.html";
+    } else {
+        errorMsg.innerText = "Invalid Username or Password!";
+    }
+}
+</script>
+
+</body>
+</html>

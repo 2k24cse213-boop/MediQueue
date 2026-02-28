@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nearby Hospitals</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #e6f2f5;
+        }
+
+        h2 {
+            margin-top: 20px;
+        }
+
+        iframe {
+            width: 90%;
+            height: 450px;
+            border: none;
+            margin-top: 20px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #2ca7c9;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1c8aa6;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Nearby Hospitals in Your Area</h2>
+
+<iframe id="mapFrame" loading="lazy"></iframe>
+
+<br>
+<button onclick="goNext()">Continue</button>
+
+<script>
+    let area = localStorage.getItem("userArea");
+
+    if (area) {
+        document.getElementById("mapFrame").src =
+            "https://www.google.com/maps?q=hospitals+in+" 
+            + encodeURIComponent(area) 
+            + "&output=embed";
+    } else {
+        alert("Area not found. Redirecting...");
+        window.location.href = "dashboard.html";
+    }
+
+    function goNext(){
+        window.location.href = "menu.html";
+    }
+</script>
+6
+</body>
+</html>

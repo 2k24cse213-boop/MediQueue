@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Availability</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    .department {
+      margin-top: 25px;
+    }
+
+    .doctor {
+      margin-left: 20px;
+      padding: 5px 0;
+    }
+
+    .available {
+      color: green;
+      font-weight: bold;
+    }
+
+    .not-available {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Doctor Availability</h2>
+  <div id="doctorList"></div>
+
+  <!-- IMPORTANT: module type -->
+  <script type="module" src="firebase.js"></script>
+
+</body>
+</html>

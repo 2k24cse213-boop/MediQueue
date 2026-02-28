@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>MediQueue</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background: #0077b6;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+    }
+
+    .hamburger {
+      font-size: 26px;
+      cursor: pointer;
+      margin-right: 15px;
+    }
+
+    .navbar h3 {
+      margin: 0;
+    }
+
+    /* ===== SIDE MENU ===== */
+    .side-menu {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      width: 230px;
+      height: 100%;
+      background: #023e8a;
+      padding-top: 60px;
+      transition: 0.3s ease;
+      z-index: 1000;
+    }
+
+    .side-menu a {
+      display: block;
+      padding: 14px 20px;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .side-menu a:hover {
+      background: #0077b6;
+    }
+
+    .side-menu.active {
+      left: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+  <h3>MediQueue</h3>
+</div>
+
+<!-- ===== SIDE MENU ===== -->
+<div class="side-menu" id="sideMenu">
+  <a href="doctor-availability.html">Doctor Availability</a>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="container">
+
+  <h1 class="title">MEDIQUEUE</h1>
+  <h2>Select Service</h2>
+
+  <div class="services">
+    <button onclick="selectService('OP')">OP Department</button>
+    <button onclick="selectService('Emergency')">Emergency</button>
+    <button onclick="selectService('Gynaecologist')">Gynaecologist</button>
+  </div>
+
+  <button class="ok-btn" onclick="goNext()">OK</button>
+
+</div>
+
+<script>
+let selected = "";
+
+/* ===== SERVICE SELECT ===== */
+function selectService(service){
+  selected = service;
+  localStorage.setItem("selectedService", service);
+  alert(service + " Selected");
+}
+
+/* ===== NEXT PAGE ===== */
+function goNext(){
+  if(!selected){
+    alert("Please select a service");
+    return;
+  }
+  window.location.href = "details.html";
+}
+
+/* ===== TOGGLE MENU ===== */
+function toggleMenu(){
+  document.getElementById("sideMenu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

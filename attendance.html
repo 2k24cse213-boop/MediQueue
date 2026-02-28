@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Attendance</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      width: 500px;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+      overflow-y: auto;
+      max-height: 90vh;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .doctor-card {
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      background: #f9fafc;
+    }
+
+    .doctor-card h3 {
+      margin: 0 0 10px 0;
+    }
+
+    .time-section {
+      margin-top: 10px;
+      display: none;
+    }
+
+    input[type="time"] {
+      padding: 5px;
+      margin-right: 10px;
+    }
+
+    .save-btn {
+      width: 100%;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      background: linear-gradient(45deg, #007bff, #00c6ff);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    .save-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>Doctor Attendance</h2>
+
+  <div id="attendanceContainer"></div>
+
+  <button class="save-btn" onclick="saveAttendance()">SAVE ATTENDANCE</button>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "mediqueue-cd061.firebaseapp.com",
+  databaseURL: "https://mediqueue-cd061-default-rtdb.firebaseio.com/",
+  projectId: "mediqueue-cd061",
+  storageBucket: "mediqueue-cd061.appspot.com",
+  messagingSenderId: "YOUR_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+/* 🔥 Doctor List */
+const doctors = [
+  "Dr A","Dr B","Dr C","Dr D",
+  "Dr E","Dr F","Dr G","Dr H","Dr I"
+];
+
+const container = document.getElementById("attendanceContainer");
+
+/* 🔥 Generate UI */
+doctors.forEach(doc => {
+
+  container.innerHTML += `
+    <div class="doctor-card">
+      <h3>${doc}</h3>
+
+      <label>
+        <input type="radio" name="${doc}" value="Present"
+        onclick="showTime('${doc}', true)"> Present
+      </label>
+
+      <label style="margin-left:15px;">
+        <input type="radio" name="${doc}" value="Absent"
+        onclick="showTime('${doc}', false)"> Absent
+      </label>
+
+      <div class="time-section" id="time-${doc}">
+        From: <input type="time" id="from-${doc}">
+        To: <input type="time" id="to-${doc}">
+      </div>
+    </div>
+  `;
+});
+
+/* 🔥 Show / Hide Time */
+window.showTime = function(doctor, show){
+  document.getElementById("time-" + doctor).style.display = show ? "block" : "none";
+}
+
+/* 🔥 Save Attendance */
+window.saveAttendance = function(){
+
+  doctors.forEach(doc => {
+
+    const selected = document.querySelector(`input[name="${doc}"]:checked`);
+    if(!selected) return;
+
+    if(selected.value === "Present"){
+
+      const from = document.getElementById("from-" + doc).value;
+      const to = document.getElementById("to-" + doc).value;
+
+      set(ref(db, "attendance/" + doc), {
+        status: "Present",
+        from: from,
+        to: to
+      });
+
+    } else {
+
+      set(ref(db, "attendance/" + doc), {
+        status: "Absent"
+      });
+
+    }
+
+  });
+
+  alert("Attendance Saved Successfully!");
+
+}
+
+</script>
+
+</body>
+</html>

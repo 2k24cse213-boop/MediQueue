@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MediQueue - Select Department</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0, 70, 120, 0.6), rgba(0, 120, 170, 0.6)),
+                        url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3') no-repeat center center/cover;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 50px 40px;
+            width: 400px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        h2 {
+            color: white;
+            margin-bottom: 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input {
+            background: rgba(255,255,255,0.9);
+        }
+
+        select {
+            background: rgba(255,255,255,0.9);
+            cursor: pointer;
+        }
+
+        button {
+            margin-top: 20px;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        .error {
+            color: #ffdddd;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tagline {
+            color: #e6faff;
+            font-size: 13px;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>MEDIQUEUE</h2>
+    <p class="tagline">Your Health, Our Priority</p>
+
+    <input type="text" id="area" placeholder="Enter Your Area">
+
+    <select id="condition">
+        <option value="">Select Condition</option>
+        <option>Fever</option>
+        <option>Cold</option>
+        <option>Headache</option>
+        <option>Dentist</option>
+        <option>Diabetics</option>
+        <option>Infection / Allergies</option>
+        <option>Diarrhea</option>
+        <option>Gastroenteritis</option>
+        <option>Throat Infection</option>
+        <option>Ear Infection</option>
+        <option>Food Poisoning</option>
+        <option>Pediatrician</option>
+        <option>Cardiologist</option>
+        <option>Dermatologist</option>
+        <option>Emergency</option>
+    </select>
+
+    <p class="error" id="errorMsg"></p>
+
+    <button onclick="submitData()">Proceed</button>
+</div>
+
+<script>
+function submitData() {
+
+    let area = document.getElementById("area").value.trim();
+    let condition = document.getElementById("condition").value;
+    let errorMsg = document.getElementById("errorMsg");
+
+    errorMsg.innerText = "";
+
+    if (!area || !condition) {
+        errorMsg.innerText = "Please enter area and select condition!";
+        return;
+    }
+
+    localStorage.setItem("userArea", area);
+    localStorage.setItem("userCondition", condition);
+
+    alert("Details Submitted Successfully!");
+
+    window.location.href = "map.html";
+}
+</script>
+
+</body>
+</html>

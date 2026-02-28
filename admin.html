@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1 class="title">MEDIQUEUE</h1>
+  <h2 class="subtitle">Admin Control Panel</h2>
+
+  <div class="admin-box">
+
+    <!-- OP Section -->
+    <div class="admin-section">
+      <h3>OP Department</h3>
+      <button class="next-btn" onclick="next('OP')">Next</button>
+      <p id="opStatus" class="status"></p>
+    </div>
+
+    <!-- Emergency Section -->
+    <div class="admin-section">
+      <h3>Emergency</h3>
+      <button class="next-btn" onclick="next('Emergency')">Next</button>
+      <p id="emStatus" class="status"></p>
+    </div>
+
+    <!-- Gynaecologist Section -->
+    <div class="admin-section">
+      <h3>Gynaecologist</h3>
+      <button class="next-btn" onclick="next('Gynaecologist')">Next</button>
+      <p id="gynStatus" class="status"></p>
+    </div>
+
+  </div>
+
+</div>
+
+<script type="module" src="admin.js"></script>
+
+</body>
+</html>

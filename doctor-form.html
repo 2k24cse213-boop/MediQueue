@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Doctor Consultation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+
+      /* Background image with doctor consultation */
+      background: url("https://images.unsplash.com/photo-1588776814546-7f1d6029f892?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080") 
+                  no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+
+      animation: zoomBg 25s ease-in-out infinite alternate;
+    }
+
+    /* Overlay for readability */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2); /* soft white overlay */
+      z-index: 0;
+    }
+
+    @keyframes zoomBg {
+      0% { background-size: 100%; }
+      100% { background-size: 110%; }
+    }
+
+    .container {
+      background: rgba(255,255,255,0.95);
+      padding: 30px;
+      width: 350px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 1;
+      text-align: center;
+
+      animation: floatCard 4s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    h2 {
+      color: #4e73df;
+      margin-bottom: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #4e73df;
+      outline: none;
+      box-shadow: 0 0 5px rgba(78,115,223,0.5);
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #4e73df;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 5px;
+    }
+
+    button:hover {
+      background: #2e59d9;
+    }
+
+    .back-btn {
+      background: #858796;
+    }
+
+    .back-btn:hover {
+      background: #6c757d;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      margin-top: 10px;
+      color: #888;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Doctor Consultation</h2>
+
+  <input id="patientId" placeholder="Patient ID">
+  <input id="patientName" placeholder="Patient Name">
+  <input id="purpose" placeholder="Purpose">
+  <input type="date" id="nextVisit">
+  <textarea id="prescription" placeholder="Prescription"></textarea>
+
+  <button onclick="submitForm()">Submit</button>
+  <button class="back-btn" onclick="goBack()">⬅ Back to Menu</button>
+
+  <div class="footer">
+    MediQueue System
+  </div>
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "PASTE_REAL_KEY",
+  authDomain: "mediqueue-cd061.firebaseapp.com",
+  databaseURL: "https://mediqueue-cd061-default-rtdb.firebaseio.com",
+  projectId: "mediqueue-cd061",
+  storageBucket: "mediqueue-cd061.appspot.com",
+  messagingSenderId: "PASTE_REAL_ID",
+  appId: "PASTE_REAL_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+window.submitForm = function() {
+
+  const patientId = document.getElementById("patientId").value;
+
+  if(patientId === ""){
+    alert("Enter Patient ID");
+    return;
+  }
+
+  set(ref(db, "patients/" + patientId), {
+    patientName: document.getElementById("patientName").value,
+    purpose: document.getElementById("purpose").value,
+    nextVisit: document.getElementById("nextVisit").value,
+    prescription: document.getElementById("prescription").value,
+    time: new Date().toISOString()
+  })
+  .then(() => {
+      alert("Saved Successfully");
+  })
+  .catch((error) => {
+      alert("Error: " + error);
+  });
+}
+
+window.goBack = function() {
+  window.location.href = "menu.html";
+}
+
+</script>
+
+</body>
+</html>

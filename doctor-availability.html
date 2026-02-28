@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Doctor Availability</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      width: 400px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      position: relative;
+      overflow-y: auto;
+      max-height: 90vh;
+    }
+
+    .hamburger {
+      position: absolute;
+      top: 10px;
+      left: 15px;
+      font-size: 22px;
+      cursor: pointer;
+      text-decoration: none;
+      color: black;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 22px;
+      cursor: pointer;
+      text-decoration: none;
+      color: red;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 30px;
+      margin-bottom: 20px;
+    }
+
+    .doctor-box {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .available {
+      color: green;
+      font-weight: bold;
+    }
+
+    .not-available {
+      color: red;
+      font-weight: bold;
+    }
+
+    .home-btn {
+      width: 100%;
+      padding: 8px;
+      margin-top: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .home-btn:hover {
+      background: #0056b3;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Hamburger -->
+  <a href="./mediqueue.html" class="hamburger">☰</a>
+
+  <!-- Close -->
+  <a href="./mediqueue.html" class="close-btn">×</a>
+
+  <h2>Doctor Availability</h2>
+
+  <div id="doctorList"></div>
+
+  <a href="./mediqueue.html">
+    <button class="home-btn">Go to Home</button>
+  </a>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "mediqueue-cd061.firebaseapp.com",
+  databaseURL: "https://mediqueue-cd061-default-rtdb.firebaseio.com/",
+  projectId: "mediqueue-cd061",
+  storageBucket: "mediqueue-cd061.appspot.com",
+  messagingSenderId: "YOUR_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const doctorList = document.getElementById("doctorList");
+
+onValue(ref(db, "attendance"), (snapshot) => {
+
+  doctorList.innerHTML = "";
+
+  if (!snapshot.exists()) {
+    doctorList.innerHTML = "<p>No attendance data found.</p>";
+    return;
+  }
+
+  snapshot.forEach(child => {
+
+    const doctor = child.key;
+    const data = child.val();
+
+    let html = `<div class="doctor-box"><h3>${doctor}</h3>`;
+
+    if (data.status === "Present") {
+      html += `
+        <p class="available">
+          Available from ${data.from} to ${data.to}
+        </p>
+      `;
+    } else {
+      html += `
+        <p class="not-available">
+          Not Available
+        </p>
+      `;
+    }
+
+    html += `</div>`;
+
+    doctorList.innerHTML += html;
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Patient Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #3f1c86, #142880);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      width: 400px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 5px;
+    }
+
+    .search-btn {
+      background: #28a745;
+      color: white;
+    }
+
+    .search-btn:hover {
+      background: #218838;
+    }
+
+    .back-btn {
+      background: #dc3545;
+      color: white;
+    }
+
+    .back-btn:hover {
+      background: #c82333;
+    }
+
+    #result {
+      margin-top: 15px;
+      text-align: left;
+      background: #f8f9fa;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    #result p {
+      margin: 6px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Search Patient</h2>
+
+  <input id="searchId" placeholder="Enter Patient ID">
+  <br>
+  <button class="search-btn" onclick="searchPatient()">Search</button>
+  <button class="back-btn" onclick="goBack()">⬅ Back</button>
+
+  <div id="result"></div>
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "PASTE_REAL_KEY",
+  authDomain: "mediqueue-cd061.firebaseapp.com",
+  databaseURL: "https://mediqueue-cd061-default-rtdb.firebaseio.com",
+  projectId: "mediqueue-cd061",
+  storageBucket: "mediqueue-cd061.appspot.com",
+  messagingSenderId: "PASTE_REAL_ID",
+  appId: "PASTE_REAL_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+window.searchPatient = function() {
+
+  const id = document.getElementById("searchId").value;
+
+  if(id === ""){
+    alert("Please Enter Patient ID");
+    return;
+  }
+
+  get(ref(db, "patients/" + id))
+  .then((snapshot) => {
+
+    if(snapshot.exists()){
+      const data = snapshot.val();
+
+      document.getElementById("result").innerHTML = `
+        <p><b>Name:</b> ${data.patientName}</p>
+        <p><b>Purpose:</b> ${data.purpose}</p>
+        <p><b>Next Visit:</b> ${data.nextVisit}</p>
+        <p><b>Prescription:</b> ${data.prescription}</p>
+      `;
+    } else {
+      document.getElementById("result").innerHTML = "";
+      alert("No Data Found");
+    }
+
+  });
+
+}
+
+window.goBack = function() {
+  window.location.href = "menu.html";
+}
+
+</script>
+
+</body>
+</html>

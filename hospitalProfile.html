@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hospital Profile - MediQueue</title>
+  <style>
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #e3f2fd, #f4f6f9);
+    }
+
+    .header {
+      background: #230f7c;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    .header p {
+      margin: 5px 0;
+      font-size: 16px;
+    }
+
+    .section {
+      padding: 30px;
+      text-align: center;
+    }
+
+    .card-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .info-card {
+      background: white;
+      width: 180px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      font-weight: bold;
+    }
+
+    .about {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .dept-card {
+      background: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .dept-card:hover {
+      background: #e8f5e9;
+      transform: scale(1.05);
+    }
+
+    .live-queue {
+      background: white;
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .button {
+      margin-top: 30px;
+      padding: 12px 25px;
+      background: #190782;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background: #4c32cd;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>🏥 Saravana Hospital</h1>
+    <p>Ponnamapet, Salem</p>
+    <p>⭐ 4.5 Rating | 🟢 Open Now | 🚑 24/7 Emergency</p>
+  </div>
+
+  <!-- QUICK INFO -->
+  <div class="section">
+    <h2>Hospital Overview</h2>
+    <div class="card-container">
+      <div class="info-card">👨‍⚕️ 15+ Doctors</div>
+      <div class="info-card">🏥 8 Departments</div>
+      <div class="info-card">🛏 50 Beds</div>
+      <div class="info-card">⏳ Avg Wait: 20 mins</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="section">
+    <h2>About</h2>
+    <div class="about">
+      Saravana Hospital is a multi-speciality healthcare center located in Salem.
+      It provides quality treatment with experienced doctors, modern facilities,
+      and 24/7 emergency services. MediQueue ensures smooth patient flow using
+      a smart digital token system.
+    </div>
+  </div>
+
+  <!-- DEPARTMENTS -->
+  <div class="section">
+    <h2>Departments</h2>
+    <div class="card-container">
+      <div class="dept-card">General Medicine</div>
+      <div class="dept-card">Orthopedics</div>
+      <div class="dept-card">Gynecology</div>
+      <div class="dept-card">Pediatrics</div>
+      <div class="dept-card">Emergency</div>
+    </div>
+  </div>
+
+  
+    <button class="button" onclick="goBooking()">📅 Book Appointment</button>
+  </div>
+
+<script>
+  function goBooking(){
+    window.location.href = "mediqueue.html";
+  }
+</script>
+
+</body>
+</html>
